@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "15266321271",
+    "project_id": "porter-mount-indo",
+    "storage_bucket": "porter-mount-indo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15266321271:android:43d0c6c6efc4b87d948772",
+        "android_client_info": {
+          "package_name": "com.example.porter_mount_indo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCu1JHxiSQdI_0uk_i1QihkgM12K7YRojI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
