@@ -74,3 +74,24 @@ flutter run
 ## Developer
 
 Project ini dikembangkan sebagai aplikasi mobile SENTUHAN.STORIES menggunakan Flutter dan Firebase.
+
+## Alur Penggunaan Aplikasi
+
+1. Pengguna membuka aplikasi SENTUHAN.STORIES.
+2. Pengguna melakukan login ke akun.
+3. Pengguna melihat katalog layanan yang tersedia.
+4. Pengguna memilih layanan dan memasukkannya ke keranjang.
+5. Pengguna melanjutkan ke halaman checkout.
+6. Pengguna mengirimkan pesanan.
+7. Data pemesanan disimpan ke Cloud Firestore.
+8. Pengguna dapat melihat riwayat dan status pemesanan.
+9. Admin dapat melihat serta memperbarui status pemesanan.
+
+## Status Pemesanan
+
+Status pemesanan yang digunakan dalam aplikasi:
+
+- Menunggu Konfirmasi
+- Diproses
+- Disetujui
+- Ditolak
