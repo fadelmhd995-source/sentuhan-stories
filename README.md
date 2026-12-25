@@ -1,13 +1,12 @@
 # SENTUHAN.STORIES
 
-Aplikasi mobile berbasis Flutter untuk layanan wedding content creator dan dokumentasi berbagai acara dari SENTUHAN.STORIES.
+**Aplikasi Booking Jasa Wedding Content Creator**
 
-**Tagline:** Capture Moment  
-**Slogan:** Sentuhan rasa melalui stories
+SENTUHAN.STORIES merupakan aplikasi berbasis Android yang dikembangkan untuk memudahkan pelanggan mendapatkan informasi layanan dan melakukan pemesanan jasa dokumentasi berbagai acara.
 
 ## Tentang Aplikasi
 
-SENTUHAN.STORIES merupakan aplikasi yang dirancang untuk memudahkan pelanggan mengenal layanan, melihat katalog, melakukan pemesanan, serta memantau status booking secara digital.
+SENTUHAN.STORIES menyediakan layanan dokumentasi untuk berbagai momen spesial dengan slogan *Sentuhan rasa melalui stories*.
 
 ## Layanan
 
@@ -18,80 +17,46 @@ SENTUHAN.STORIES merupakan aplikasi yang dirancang untuk memudahkan pelanggan me
 
 ## Fitur Aplikasi
 
-- Login dan autentikasi pengguna menggunakan Firebase Authentication.
-- Katalog layanan.
-- Keranjang pemesanan.
-- Checkout pemesanan.
-- Riwayat transaksi.
-- Pemantauan status booking.
-- Halaman admin untuk mengelola pesanan.
-- Penyimpanan data menggunakan Cloud Firestore.
-- Kontak dan pemesanan melalui WhatsApp.
+- Halaman beranda dan informasi layanan.
+- Login dan autentikasi pengguna.
+- Pemesanan layanan melalui aplikasi.
+- Riwayat pemesanan pengguna.
+- Dashboard admin untuk mengelola pesanan.
+- Pembaruan status pesanan: Diproses, Disetujui, dan Ditolak.
+- Kontak dan booking melalui WhatsApp.
 
-## Teknologi yang Digunakan
+## Teknologi
 
 - Flutter
 - Dart
 - Firebase Authentication
 - Cloud Firestore
-- Provider
 
-## Struktur Project
+## Kontak
 
-```text
-lib/
-├── models/
-├── providers/
-├── screens/
-├── services/
-├── firebase_options.dart
-└── main.dart
+Instagram: [@sentuhan.stories](https://www.instagram.com/sentuhan.stories/)
 
-assets/
-└── images/
-```
+WhatsApp: [Hubungi SENTUHAN.STORIES](https://wa.me/6281539910540)
 
-## Informasi Kontak
+Lokasi: Jambi, Indonesia
 
-**SENTUHAN.STORIES**
+## Menjalankan Aplikasi
 
-- Instagram: [@sentuhan.stories](https://www.instagram.com/sentuhan.stories/)
-- WhatsApp: [Hubungi Admin](https://wa.me/6281539910540)
-- Lokasi: Jambi, Indonesia
-
-## Menjalankan Project
-
-1. Pastikan Flutter dan Dart sudah terpasang.
-2. Clone repository.
-3. Masuk ke folder project.
-4. Jalankan perintah berikut:
+Pastikan Flutter SDK sudah terpasang, kemudian jalankan:
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-## Developer
+## Build APK
 
-Project ini dikembangkan sebagai aplikasi mobile SENTUHAN.STORIES menggunakan Flutter dan Firebase.
+Untuk membuat aplikasi Android versi release:
 
-## Alur Penggunaan Aplikasi
+```bash
+flutter build apk --release
+```
 
-1. Pengguna membuka aplikasi SENTUHAN.STORIES.
-2. Pengguna melakukan login ke akun.
-3. Pengguna melihat katalog layanan yang tersedia.
-4. Pengguna memilih layanan dan memasukkannya ke keranjang.
-5. Pengguna melanjutkan ke halaman checkout.
-6. Pengguna mengirimkan pesanan.
-7. Data pemesanan disimpan ke Cloud Firestore.
-8. Pengguna dapat melihat riwayat dan status pemesanan.
-9. Admin dapat melihat serta memperbarui status pemesanan.
+File APK tersedia di:
 
-## Status Pemesanan
-
-Status pemesanan yang digunakan dalam aplikasi:
-
-- Menunggu Konfirmasi
-- Diproses
-- Disetujui
-- Ditolak
+`build/app/outputs/flutter-apk/app-release.apk`

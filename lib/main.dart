@@ -250,7 +250,7 @@ class _LoginPageState extends State<LoginPage> {
               Image.asset(
                 'assets/images/sentuhan_stories_logo.png',
                 height: 120,
-                errorBuilder: (_, __, ___) => const Icon(
+                errorBuilder: (_, _, _) => const Icon(
                   Icons.favorite,
                   color: primaryRed,
                   size: 85,
@@ -520,7 +520,7 @@ class _HomePageState extends State<HomePage> {
         title: Row(children: [
           Image.asset('assets/images/sentuhan_stories_logo.png', height: 32, width: 32,
               fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(Icons.camera_alt_outlined, color: primaryRed)),
+              errorBuilder: (_, _, _) => const Icon(Icons.camera_alt_outlined, color: primaryRed)),
           const SizedBox(width: 9),
           const Text('SENTUHAN.STORIES', style: TextStyle(fontSize: 14, letterSpacing: 1.05, fontWeight: FontWeight.w700)),
         ]),
@@ -675,6 +675,7 @@ class _EditorialCategory extends StatelessWidget {
 // KARTU PAKET - TAMPILAN EDITORIAL
 // ==========================================
 
+
 class ServiceCard extends StatelessWidget {
   final ServicePackage service;
   const ServiceCard({super.key, required this.service});
@@ -682,39 +683,183 @@ class ServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.fromLTRB(17, 17, 17, 15),
-      decoration: BoxDecoration(color: Colors.white, border: Border.all(color: const Color(0xFFE9E1DD)), borderRadius: BorderRadius.circular(4)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(service.name.toUpperCase(), style: const TextStyle(fontSize: 9, letterSpacing: 1.3, color: primaryRed, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 6),
-            Text(service.description, style: const TextStyle(fontSize: 15, color: Color(0xFF342B28), fontWeight: FontWeight.w600)),
-          ])),
-          const SizedBox(width: 8),
-          const Icon(Icons.arrow_outward, size: 17, color: Color(0xFF9B8179)),
-        ]),
-        const SizedBox(height: 14),
-        Text(formatRupiah(service.price), style: const TextStyle(fontSize: 22, color: primaryRed, fontWeight: FontWeight.w700, letterSpacing: -.5)),
-        const SizedBox(height: 12),
-        const Divider(height: 1, color: Color(0xFFEFE9E5)),
-        const SizedBox(height: 12),
-        ...service.features.map((feature) => Padding(
-          padding: const EdgeInsets.only(bottom: 7),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Padding(padding: EdgeInsets.only(top: 3), child: Icon(Icons.check, size: 13, color: primaryRed)),
-            const SizedBox(width: 8),
-            Expanded(child: Text(feature, style: const TextStyle(fontSize: 11, height: 1.45, color: Color(0xFF625954)))),
-          ]),
-        )),
-        const SizedBox(height: 8),
-        SizedBox(width: double.infinity, child: OutlinedButton(
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ServiceDetailPage(service: service))),
-          style: OutlinedButton.styleFrom(foregroundColor: primaryRed, side: const BorderSide(color: primaryRed), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero), padding: const EdgeInsets.symmetric(vertical: 13)),
-          child: const Text('LIHAT PAKET & BOOKING', style: TextStyle(fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w700)),
-        )),
-      ]),
+      margin: const EdgeInsets.only(bottom: 18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE9E1DD)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF641A20).withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(17),
+            decoration: const BoxDecoration(
+              color: Color(0xFF641A20),
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(7),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(11),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Icon(
+                    Icons.camera_alt_outlined,
+                    color: Colors.white,
+                    size: 23,
+                  ),
+                ),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        service.name.toUpperCase(),
+                        style: const TextStyle(
+                          color: Color(0xFFE8C9BE),
+                          fontSize: 10,
+                          letterSpacing: 1.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        service.description,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_outward,
+                  color: Color(0xFFE8C9BE),
+                  size: 19,
+                ),
+              ],
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'MULAI DARI',
+                  style: TextStyle(
+                    fontSize: 9,
+                    letterSpacing: 1.5,
+                    color: Color(0xFF91857F),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  formatRupiah(service.price),
+                  style: const TextStyle(
+                    fontSize: 24,
+                    color: primaryRed,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+
+                const SizedBox(height: 17),
+                const Divider(color: Color(0xFFECE5E1)),
+                const SizedBox(height: 12),
+
+                const Text(
+                  'YANG KAMU DAPATKAN',
+                  style: TextStyle(
+                    fontSize: 9,
+                    letterSpacing: 1.3,
+                    color: primaryRed,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 13),
+
+                ...service.features.map(
+                  (feature) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.check_circle,
+                          size: 15,
+                          color: primaryRed,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            feature,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: Color(0xFF625954),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ServiceDetailPage(
+                          service: service,
+                        ),
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: primaryRed,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    child: const Text(
+                      'LIHAT PAKET & BOOKING',
+                      style: TextStyle(
+                        fontSize: 10,
+                        letterSpacing: 1.2,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -722,6 +867,7 @@ class ServiceCard extends StatelessWidget {
 // ==========================================
 // DETAIL PAKET DAN BOOKING WHATSAPP
 // ==========================================
+
 
 class ServiceDetailPage extends StatelessWidget {
   final ServicePackage service;
@@ -735,7 +881,9 @@ class ServiceDetailPage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => CartPage(initialPackageName: service.name),
+        builder: (_) => CartPage(
+          initialPackageName: service.name,
+        ),
       ),
     );
   }
@@ -743,35 +891,70 @@ class ServiceDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFFCFAF8),
       appBar: AppBar(
-        title: Text(service.name),
+        title: const Text(
+          'Detail Paket',
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+          ),
+        ),
+        backgroundColor: const Color(0xFFFCFAF8),
+        foregroundColor: darkRed,
+        elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 25),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // HEADER PAKET
             Container(
               width: double.infinity,
               height: 180,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [darkRed, primaryRed],
+                  colors: [
+                    Color(0xFF641A20),
+                    primaryRed,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(7),
               ),
-              child: Icon(
-                service.icon,
-                size: 85,
-                color: Colors.white,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    service.icon,
+                    size: 65,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(height: 13),
+                  Text(
+                    service.name.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ),
+
             const SizedBox(height: 25),
+
+            // NAMA DAN DESKRIPSI
             Text(
               service.name,
               style: const TextStyle(
-                fontSize: 27,
-                fontWeight: FontWeight.bold,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
                 color: darkRed,
               ),
             ),
@@ -779,105 +962,183 @@ class ServiceDetailPage extends StatelessWidget {
             Text(
               service.description,
               style: const TextStyle(
-                fontSize: 15,
-                color: Colors.black54,
+                fontSize: 13,
+                height: 1.5,
+                color: Color(0xFF827772),
               ),
             ),
-            const SizedBox(height: 20),
+
+            const SizedBox(height: 22),
+
+            // HARGA PAKET
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: const Color(0xFFECE5E1),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Harga Paket',
+                    'HARGA PAKET',
                     style: TextStyle(
-                      color: Colors.black54,
+                      fontSize: 10,
+                      letterSpacing: 1.4,
+                      color: Color(0xFF91857F),
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 8),
                   Text(
                     formatRupiah(service.price),
                     style: const TextStyle(
                       fontSize: 27,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       color: primaryRed,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 25),
+
+            const SizedBox(height: 28),
+
+            // FASILITAS
             const Text(
-              'Fasilitas Paket',
+              'FASILITAS PAKET',
               style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: darkRed,
+                fontSize: 11,
+                letterSpacing: 1.5,
+                fontWeight: FontWeight.w700,
+                color: primaryRed,
               ),
             ),
             const SizedBox(height: 15),
-            ...service.features.map(
-              (feature) => Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.check_circle,
-                      color: primaryRed,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        feature,
-                        style: const TextStyle(fontSize: 15),
+
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(17),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(
+                  color: const Color(0xFFECE5E1),
+                ),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Column(
+                children: [
+                  ...service.features.map(
+                    (feature) => Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.check_circle,
+                            color: primaryRed,
+                            size: 17,
+                          ),
+                          const SizedBox(width: 11),
+                          Expanded(
+                            child: Text(
+                              feature,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                height: 1.5,
+                                color: Color(0xFF625954),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 25),
+
+            const SizedBox(height: 23),
+
+            // INFORMASI BOOKING
             Container(
-              padding: const EdgeInsets.all(15),
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: primaryRed.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(12),
+                color: const Color(0xFFF3E9E8),
+                borderRadius: BorderRadius.circular(5),
               ),
-              child: const Text(
-                'Jadwal dan ketersediaan layanan akan dikonfirmasi langsung oleh admin.',
-                style: TextStyle(
-                  color: darkRed,
-                  fontSize: 13,
-                ),
+              child: const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    color: primaryRed,
+                    size: 19,
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Jadwal dan ketersediaan layanan akan dikonfirmasi langsung oleh admin.',
+                      style: TextStyle(
+                        color: darkRed,
+                        fontSize: 12,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
+
             const SizedBox(height: 25),
+
+            // TOMBOL BOOKING
             SizedBox(
               width: double.infinity,
-              height: 53,
+              height: 52,
               child: ElevatedButton.icon(
                 onPressed: () => booking(context),
-                icon: const Icon(Icons.chat),
+                icon: const Icon(
+                  Icons.calendar_month_outlined,
+                  size: 19,
+                ),
                 label: const Text(
                   'ISI FORMULIR BOOKING',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                    letterSpacing: 1,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryRed,
                   foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
               ),
             ),
+
             const SizedBox(height: 15),
+
+            const Center(
+              child: Text(
+                'SENTUHAN.STORIES',
+                style: TextStyle(
+                  fontSize: 10,
+                  letterSpacing: 1.5,
+                  color: Color(0xFF91857F),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           ],
         ),
       ),

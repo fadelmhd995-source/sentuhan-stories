@@ -160,14 +160,14 @@ class _CartPageState extends State<CartPage> {
             _field(_phone, 'Nomor WhatsApp', Icons.phone, phone: true),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _eventType,
+              initialValue: _eventType,
               decoration: const InputDecoration(labelText: 'Jenis Acara', border: OutlineInputBorder()),
               items: eventTypes.map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
               onChanged: (v) => setState(() => _eventType = v ?? 'Wedding'),
             ),
             const SizedBox(height: 14),
             DropdownButtonFormField<String>(
-              value: _package,
+              initialValue: _package,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Pilih Paket', border: OutlineInputBorder()),
               items: packages.keys.map((v) => DropdownMenuItem(value: v, child: Text(v, overflow: TextOverflow.ellipsis))).toList(),

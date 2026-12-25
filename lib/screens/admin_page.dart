@@ -84,7 +84,7 @@ class AdminPage extends StatelessWidget {
                       IconButton(tooltip: 'Hubungi pelanggan', onPressed: () => _contact(d['phone'] ?? '', d['customerName'] ?? 'Pelanggan'), icon: const Icon(Icons.chat, color: Colors.green)),
                     ]),
                     DropdownButtonFormField<String>(
-                      value: bookingStatuses.contains(status) ? status : bookingStatuses.first,
+                      initialValue: bookingStatuses.contains(status) ? status : bookingStatuses.first,
                       decoration: const InputDecoration(labelText: 'Ubah status', border: OutlineInputBorder()),
                       items: bookingStatuses.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                       onChanged: (next) async {
